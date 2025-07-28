@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit's Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter (for general text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts - Space Mono (for futuristic monospace style) -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom CSS for animations and overrides */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Very dark background */
+            color: #e0e6f1; /* Light bluish-gray text */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            background: linear-gradient(135deg, #0d1117, #161b22); /* Subtle dark gradient */
+            background-size: 200% 200%;
+            animation: futuristic-gradient-animation 20s ease infinite alternate; /* Slower, more futuristic gradient */
+        }
+
+        @keyframes futuristic-gradient-animation {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Futuristic monospace font class */
+        .font-futuristic {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Neon glow for headings */
+        .neon-glow-text {
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.6), /* Cyan glow */
+                         0 0 10px rgba(0, 255, 255, 0.4),
+                         0 0 15px rgba(0, 255, 255, 0.2);
+            transition: text-shadow 0.3s ease-in-out;
+        }
+        .neon-glow-text:hover {
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.8), /* Stronger glow on hover */
+                         0 0 15px rgba(0, 255, 255, 0.6),
+                         0 0 25px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Typing effect for hero text */
+        .typing-text::after {
+            content: '|';
+            display: inline-block;
+            animation: blink-caret 0.75s infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #0ff; /* Electric Cyan */ }
+        }
+
+        /* Scroll reveal animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother cubic-bezier */
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Project card hover effect */
+        .project-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 1px solid #2d3748; /* Subtle border */
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px); /* Slightly less intense lift */
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), 0 0 30px rgba(138, 43, 226, 0.3); /* Cyan and purple glow */
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #161b22; /* Darker track */
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0ff; /* Electric Cyan thumb */
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00e6e6; /* Brighter cyan on hover */
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero blob animation enhancement */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            33% { transform: translate(40px, -60px) scale(1.15) rotate(15deg); } /* More exaggerated movement */
+            66% { transform: translate(-30px, 30px) scale(0.85) rotate(-15deg); }
+            100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+        }
+        .animate-blob { animation: blob 8s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55); } /* Slightly slower, more bouncy */
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+
+        /* Social icon hover effect */
+        .social-icon-hover:hover {
+            color: #0ff; /* Electric Cyan */
+            filter: brightness(1.5); /* Make it much brighter */
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(0, 255, 255, 0.5); /* Stronger glow */
+        }
+
+        /* Button hover effect enhancement */
+        .btn-primary {
+            background-color: #0f0; /* Electric Green */
+            color: #0d1117; /* Dark text on bright button */
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, outline 0.3s ease-in-out;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.6); /* Green glow */
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #00cc00; /* Darker green on hover */
+            transform: scale(1.08);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.8), 0 0 25px rgba(0, 255, 0, 0.5); /* Stronger green glow */
+            outline: 2px solid #0ff; /* Cyan outline */
+            outline-offset: 2px;
+        }
+        .btn-primary:focus {
+            outline: 2px solid #0ff; /* Cyan outline on focus */
+            outline-offset: 2px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
+        }
+
+        /* Canvas for stars */
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Ensure it's behind content */
+            pointer-events: none; /* Allow clicks to pass through */
+        }
+
+        /* Timeline arrow container */
+        .timeline-arrow-container {
+            position: absolute;
+            left: -3px; /* Position relative to the timeline line */
+            top: 0;
+            width: 24px; /* w-6 */
+            height: 24px; /* h-6 */
+            display: flex;
+            flex-direction: column; /* Stack arrows vertically */
+            align-items: center;
+            justify-content: flex-start; /* Align arrows to the top of the container */
+            overflow: hidden; /* Hide arrows outside the container */
+            color: #0ff; /* Electric Cyan for arrows */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+        }
+
+        /* Initial float-up for the container */
+        .scroll-reveal.is-visible .timeline-arrow-container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Individual arrow trail animation */
+        .arrow-trail {
+            position: absolute;
+            opacity: 0;
+            animation: arrow-trail-float-up 1.5s infinite ease-out;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Staggered delays and sizes for the arrow trail */
+        .arrow-1 {
+            font-size: 1.125rem; /* text-lg */
+            animation-delay: 0.8s;
+        }
+        .arrow-2 {
+            font-size: 1rem; /* text-base */
+            animation-delay: 1.1s;
+        }
+        .arrow-3 {
+            font-size: 0.875rem; /* text-sm */
+            animation-delay: 1.4s;
+        }
+
+        @keyframes arrow-trail-float-up {
+            0% {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                transform: translateY(-15px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(-15px);
+                opacity: 0;
+            }
+        }
+
+        /* Section backgrounds with subtle grid/pattern */
+        .section-bg-pattern {
+            position: relative;
+            z-index: 1;
+        }
+        .section-bg-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+
+        /* Animated Coding Image */
+        .coding-animation-svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .coding-animation-line {
+            stroke: #0ff;
+            stroke-width: 0.8;
+            opacity: 0.4;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 0;
+            animation: line-flow 10s linear infinite;
+        }
+
+        .coding-animation-dot {
+            fill: #0ff;
+            opacity: 0.6;
+            animation: dot-fade 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes line-flow {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 200; }
+        }
+
+        @keyframes dot-fade {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(0.8); }
+        }
+
+        /* Skill item hover animation */
+        .skill-item {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+            border-radius: 0.5rem; /* rounded-lg */
+        }
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.6), 0 0 25px rgba(138, 43, 226, 0.4); /* Cyan and purple glow */
+        }
+
+        /* Mobile navigation specific styles */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent overlay */
+            z-index: 40; /* Below navbar, above content */
+            display: none; /* Hidden by default */
+        }
+        .mobile-menu-overlay.is-open {
+            display: block;
+        }
+
+        .mobile-nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Start off-screen */
+            width: 70%; /* Adjust as needed */
+            max-width: 300px;
+            height: 100%;
+            background-color: #1a202c; /* Darker background for mobile menu */
+            padding: 2rem;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+            transition: right 0.3s ease-in-out;
+            z-index: 50; /* Above overlay */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .mobile-nav-links.is-open {
+            right: 0; /* Slide in */
+        }
+        .mobile-nav-links a {
+            padding: 0.75rem 0;
+            width: 100%;
+            text-align: left;
+            border-bottom: 1px solid #2d3748; /* Separator for links */
+        }
+        .mobile-nav-links a:last-child {
+            border-bottom: none;
+        }
+
+        /* Container for the image and its SVG animation */
+        .image-animation-container {
+            position: relative;
+            width: 100%; /* Make it responsive */
+            max-width: 256px; /* Adjusted to w-64 for narrower width */
+            height: 384px; /* Adjusted to h-96 for taller height */
+            border-radius: 0.75rem; /* rounded-xl for rectangular shape */
+            overflow: hidden; /* Hide parts of SVG outside the rectangle */
+            display: flex; /* Use flexbox to center content */
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), 0 0 25px rgba(138, 43, 226, 0.2); /* Initial subtle glow */
+            transition: box-shadow 0.5s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        .image-animation-container:hover {
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.6), 0 0 40px rgba(138, 43, 226, 0.4); /* Stronger glow on hover */
+            transform: scale(1.02); /* Slight scale up on hover */
+        }
+
+        .image-animation-container .coding-animation-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Behind the image */
+            pointer-events: none;
+            /* No clip-path needed as the container itself is rectangular and has overflow: hidden */
+        }
+
+        .image-animation-container img {
+            position: relative;
+            z-index: 1; /* Above the SVG */
+            display: block; /* Ensure no extra space around image */
+            border-radius: 0.75rem; /* Make image rounded-xl too */
+            width: 100%; /* Fill container width */
+            height: 100%; /* Fill container height */
+            object-fit: cover; /* Ensure image covers the area */
+        }
+
+        /* Updated SVG paths for rectangular animation */
+        .coding-animation-svg path {
+            stroke: #0ff;
+            stroke-width: 0.8;
+            opacity: 0.4;
+            stroke-dasharray: 200; /* Increased dash array for longer paths */
+            stroke-dashoffset: 0;
+            animation: line-flow-rect 15s linear infinite; /* Slower animation for rectangular paths */
+        }
+
+        .coding-animation-svg circle {
+            fill: #0ff;
+            opacity: 0.6;
+            animation: dot-fade 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes line-flow-rect {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 400; } /* Adjusted offset for longer paths */
+        }
+
+        /* New animation for the main heading */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        /* New background grid animation for hero section */
+        .hero-grid-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -2; /* Below other hero elements but above main body background */
+            background-image:
+                linear-gradient(to right, rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px; /* Larger grid cells */
+            animation: moveGrid 30s linear infinite; /* Slow, continuous movement */
+            opacity: 0.1;
+        }
+
+        @keyframes moveGrid {
+            from { background-position: 0 0; }
+            to { background-position: 40px 40px; } /* Move by one grid cell size */
+        }
+
+        /* Enhanced typing text glow */
+        .typing-text.neon-glow-text-subtle {
+            text-shadow: 0 0 3px rgba(0, 255, 255, 0.4), /* Subtle cyan glow */
+                         0 0 6px rgba(0, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+
+    <!-- Canvas for animated stars -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Header & Navigation -->
+    <header class="bg-slate-900 shadow-lg py-4 fixed w-full z-50 border-b border-cyan-700">
+        <nav class="container mx-auto flex justify-between items-center px-4">
+            <a href="#" class="text-2xl font-bold text-cyan-400 hover:text-cyan-300 transition duration-300 font-futuristic neon-glow-text">PORTFOLIO</a>
+            
+            <!-- Desktop Navigation -->
+            <ul class="hidden lg:flex space-x-6">
+                <li><a href="#home" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-lg font-futuristic">Home</a></li>
+                <li><a href="#about" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-lg font-futuristic">About</a></li>
+                <li><a href="#skills" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-lg font-futuristic">Skills</a></li>
+                <li><a href="#projects" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-lg font-futuristic">Projects</a></li>
+                <li><a href="#experience" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-lg font-futuristic">Experience</a></li>
+                <li><a href="#contact" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-lg font-futuristic">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <button id="mobile-menu-button" class="lg:hidden text-cyan-400 text-3xl focus:outline-none">
+                <i class="fas fa-ellipsis-v"></i> <!-- 3 vertical dots icon -->
+            </button>
+        </nav>
+
+        <!-- Mobile Navigation Links (hidden by default) -->
+        <div id="mobile-nav-links" class="mobile-nav-links">
+            <button id="close-mobile-menu" class="absolute top-4 right-4 text-slate-300 text-2xl focus:outline-none hover:text-cyan-400">
+                <i class="fas fa-times"></i> <!-- Close icon -->
+            </button>
+            <ul class="flex flex-col w-full mt-12">
+                <li><a href="#home" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-xl font-futuristic block">Home</a></li>
+                <li><a href="#about" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-xl font-futuristic block">About</a></li>
+                <li><a href="#skills" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-xl font-futuristic block">Skills</a></li>
+                <li><a href="#projects" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-xl font-futuristic block">Projects</a></li>
+                <li><a href="#experience" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-xl font-futuristic block">Experience</a></li>
+                <li><a href="#contact" class="text-slate-300 hover:text-cyan-400 transition duration-300 text-xl font-futuristic block">Contact</a></li>
+            </ul>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center text-center overflow-hidden bg-gradient-to-br from-slate-950 to-slate-900 hero-grid-pattern">
+        <!-- Animated Coding Image (SVG) -->
+        <svg class="coding-animation-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+            <!-- Animated Lines -->
+            <path class="coding-animation-line" d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" />
+            <path class="coding-animation-line" d="M20 20 L80 20 L80 80 L20 80 Z" fill="none" style="animation-delay: -2s;" />
+            <path class="coding-animation-line" d="M30 30 L70 30 L70 70 L30 70 Z" fill="none" style="animation-delay: -4s;" />
+            <!-- Animated Dots -->
+            <circle class="coding-animation-dot" cx="15" cy="15" r="1.5" style="animation-delay: -0.5s;" />
+            <circle class="coding-animation-dot" cx="85" cy="15" r="1.5" style="animation-delay: -1.5s;" />
+            <circle class="coding-animation-dot" cx="15" cy="85" r="1.5" style="animation-delay: -2.5s;" />
+            <circle class="coding-animation-dot" cx="85" cy="85" r="1.5" style="animation-delay: -3.5s;" />
+            <circle class="coding-animation-dot" cx="50" cy="50" r="2" style="animation-delay: -4.5s;" />
+        </svg>
+
+        <!-- Background Animation (simple circles) -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div class="absolute w-64 h-64 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob top-1/4 left-1/4"></div>
+            <div class="absolute w-64 h-64 bg-fuchsia-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000 top-1/2 right-1/4"></div>
+            <div class="absolute w-64 h-64 bg-lime-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000 bottom-1/4 left-1/2"></div>
+        </div>
+
+        <div class="relative z-10 p-6 rounded-lg shadow-xl bg-slate-900 bg-opacity-80 max-w-3xl mx-auto border border-cyan-700">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 text-white leading-tight neon-glow-text animate-fadeInUp">
+                Hi, I'm <span class="text-cyan-400 font-futuristic neon-glow-text">Rohit Das</span>
+            </h1>
+            <p class="text-3xl md:text-4xl font-light text-slate-300 mb-8 typing-text font-futuristic neon-glow-text-subtle" data-words='["Fullstack Developer", "Problem Solver", "GCELT, B.tech student"]'></p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#projects" class="inline-block btn-primary text-slate-950 font-bold py-3 px-8 rounded-full shadow-lg">
+                    View My Work <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="RESUME-1.pdf" download="Your_Name_Resume.pdf" class="inline-block btn-primary text-slate-950 font-bold py-3 px-8 rounded-full shadow-lg">
+                    Download CV <i class="fas fa-download ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-slate-900 scroll-reveal section-bg-pattern relative">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/3 flex justify-center relative">
+                <!-- Image and Animation Container -->
+                <div class="image-animation-container w-full max-w-xs h-96 rounded-xl">
+                    <img src="assets/rohit1.jpg" alt="Your Photo" class="w-full h-full object-cover rounded-xl shadow-xl border-4 border-cyan-400 transform hover:scale-105 transition duration-300 relative z-10">
+                    <!-- Animated Coding Image (SVG) surrounding the photo -->
+                    <svg class="coding-animation-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+                        <!-- Animated Lines (more dynamic, crossing paths for rectangular look) -->
+                        <path class="coding-animation-line" d="M0 0 L100 0 L100 100 L0 100 Z" fill="none" />
+                        <path class="coding-animation-line" d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" style="animation-delay: -2s;" />
+                        <path class="coding-animation-line" d="M0 30 L100 30 M0 70 L100 70" fill="none" style="animation-delay: -4s;" />
+                        <path class="coding-animation-line" d="M30 0 L30 100 M70 0 L70 100" fill="none" style="animation-delay: -6s;" />
+                        <!-- Animated Dots -->
+                        <circle class="coding-animation-dot" cx="15" cy="15" r="1.5" style="animation-delay: -0.5s;" />
+                        <circle class="coding-animation-dot" cx="85" cy="15" r="1.5" style="animation-delay: -1.5s;" />
+                        <circle class="coding-animation-dot" cx="15" cy="85" r="1.5" style="animation-delay: -2.5s;" />
+                        <circle class="coding-animation-dot" cx="85" cy="85" r="1.5" style="animation-delay: -3.5s;" />
+                        <circle class="coding-animation-dot" cx="50" cy="50" r="2" style="animation-delay: -4.5s;" />
+                    </svg>
+                </div>
+            </div>
+            <div class="md:w-2/3 text-center md:text-left">
+                <h2 class="text-4xl font-bold mb-6 text-cyan-400 font-futuristic neon-glow-text">About Me</h2>
+                <p class="text-lg leading-relaxed mb-4 text-slate-300 font-futuristic">
+                    Hello! I'm <span class="font-semibold text-white">Rohit Das</span>, a passionate Fullstack Developer with a knack for building robust, scalable, and user-friendly web applications. I thrive on bringing ideas to life, from crafting elegant front-end experiences to designing efficient back-end systems.
+                </p>
+                <p class="text-lg leading-relaxed mb-4 text-slate-300 font-futuristic">
+                    My journey in tech began with a curiosity for how things work, evolving into a dedication to continuous learning and problem-solving. I specialize in technologies like <span class="font-semibold text-white">React, Node.js, Express, and MongoDB/PostgreSQL</span>, always eager to explore new tools and frameworks.
+                </p>
+                <p class="text-lg leading-relaxed text-slate-300 font-futuristic">
+                    As a <span class="font-semibold text-white">Fullstack Developer </span> a keen interest in pushing boundaries and expanding my horizons, I am excited to embark on a journey towards becoming a full-stack developer. This transition represents not only a natural progression in my career but also a thrilling opportunity to delve deeper into the intricacies of web development and gain a more comprehensive understanding of building robust, dynamic applications.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-950 scroll-reveal section-bg-pattern relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-cyan-400 font-futuristic neon-glow-text">My Skills</h2>
+
+            <div class="max-w-4xl mx-auto bg-slate-900 p-8 rounded-lg shadow-xl border border-cyan-800">
+                <!-- Programming Languages -->
+                <h3 class="text-2xl font-semibold mb-6 text-white font-futuristic neon-glow-text">Programming Languages</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center mb-10">
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-js text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">JavaScript</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-python text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Python</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-java text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Java</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-c text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">C Language</span>
+                    </div>
+                </div>
+
+                <!-- Frontend Development -->
+                <h3 class="text-2xl font-semibold mb-6 text-white font-futuristic neon-glow-text">Frontend Development</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center mb-10">
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-react text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">React.js</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-js-square text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Next.js</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-html5 text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">HTML & CSS</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-vuejs text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Vue.js</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-box text-5xl text-cyan-400 mb-2"></i> <!-- Generic box icon for Redux -->
+                        <span class="text-lg text-slate-300 font-futuristic">Redux</span>
+                    </div>
+                </div>
+
+                <!-- Backend Development -->
+                <h3 class="text-2xl font-semibold mb-6 text-white font-futuristic neon-glow-text">Backend Development</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center mb-10">
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-node-js text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Node.js</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-code-branch text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Express.js</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-network-wired text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">RESTful APIs</span>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <h3 class="text-2xl font-semibold mb-6 text-white font-futuristic neon-glow-text">Databases</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center mb-10">
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-leaf text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">MongoDB</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-database text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">PostgreSQL</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-database text-5xl text-cyan-400 mb-2"></i> <!-- Reusing generic database icon for MySQL -->
+                        <span class="text-lg text-slate-300 font-futuristic">MySQL</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-fire text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Firebase</span>
+                    </div>
+                </div>
+
+                <!-- DevOps & Tools -->
+                <h3 class="text-2xl font-semibold mb-6 text-white font-futuristic neon-glow-text">DevOps & Tools</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center mb-10">
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-git-alt text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Git & GitHub</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-docker text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Docker</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-aws text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">AWS</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-cogs text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">CI/CD</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-vial text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Testing</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-paper-plane text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Postman</span>
+                    </div>
+                </div>
+
+                <!-- UI/UX Design -->
+                <h3 class="text-2xl font-semibold mb-6 text-white font-futuristic neon-glow-text">UI/UX Design</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fab fa-figma text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Figma</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-bezier-curve text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Adobe XD</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-pencil-ruler text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Sketch</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-users-cog text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">User Research</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-2 skill-item">
+                        <i class="fas fa-sitemap text-5xl text-cyan-400 mb-2"></i>
+                        <span class="text-lg text-slate-300 font-futuristic">Wireframing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-900 scroll-reveal section-bg-pattern relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-cyan-400 font-futuristic neon-glow-text">My Projects</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-slate-950 rounded-lg shadow-xl overflow-hidden project-card">
+                    <img src="https://static.vecteezy.com/system/resources/previews/047/783/510/non_2x/an-illustration-depicting-two-real-estate-agents-in-a-cityscape-discussing-property-investments-and-financial-opportunities-free-vector.jpg" alt="Project 1" class="w-full h-48 object-cover transform hover:scale-105 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-white font-futuristic neon-glow-text">EstatePro</h3>
+                        <p class="text-slate-400 mb-4 font-futuristic">It's a professional website which dedicate professionals brings a wealth of knowledge and a passion for helping clients achieve their real estate goals. Whether you're looking for your dream home.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-cyan-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Html</span>
+                            <span class="bg-emerald-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">CSS</span>
+                            <span class="bg-indigo-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">JavaScript</span>
+                            <span class="bg-purple-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Figma</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="#" target="_blank" class="text-cyan-400 hover:text-cyan-300 font-semibold transition duration-300 flex items-center font-futuristic">
+                                Live Demo <i class="fas fa-external-link-alt ml-2"></i>
+                            </a>
+                            <a href="#" target="_blank" class="text-slate-400 hover:text-white transition duration-300 flex items-center">
+                                <i class="fab fa-github text-2xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-slate-950 rounded-lg shadow-xl overflow-hidden project-card">
+                    <img src="https://www.leadsquared.com/wp-content/uploads/2023/03/hospital-management-system.jpg" alt="Project 2" class="w-full h-48 object-cover transform hover:scale-105 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-white font-futuristic neon-glow-text">Health-Connect</h3>
+                        <p class="text-slate-400 mb-4 font-futuristic">It,s a platform designed to help users easily find top-rated hospitals and expert doctors, offering features like appointment booking with video calls, customize diet plans, location-based searches for medical facilities.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-cyan-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">React</span>
+                            <span class="bg-emerald-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Node.js</span>
+                            <span class="bg-red-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Socket.IO</span>
+                            <span class="bg-indigo-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">PostgreSQL</span>
+                            <span class="bg-slate-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Prisma</span>
+                            <span class="bg-yellow-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Twilio</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="#" target="_blank" class="text-cyan-400 hover:text-cyan-300 font-semibold transition duration-300 flex items-center font-futuristic">
+                                Live Demo <i class="fas fa-external-link-alt ml-2"></i>
+                            </a>
+                            <a href="#" target="_blank" class="text-slate-400 hover:text-white transition duration-300 flex items-center">
+                                <i class="fab fa-github text-2xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-slate-950 rounded-lg shadow-xl overflow-hidden project-card">
+                    <img src="https://www.pngitem.com/pimgs/m/412-4122076_travel-vector-travel-around-the-world-logo-png.png" alt="Project 3" class="w-full h-48 object-cover transform hover:scale-105 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-white font-futuristic neon-glow-text">Advanto</h3>
+                        <p class="text-slate-400 mb-4 font-futuristic">It offers a seamless experience, allowing customers to handpick their ideal destinations and accommodations. Plus, they can easily share their feedback to help others plan their perfect trip.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-cyan-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Html</span>
+                            <span class="bg-emerald-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">CSS</span>
+                            <span class="bg-slate-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Javascript</span>
+                            <span class="bg-teal-700 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">Figma</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="#" target="_blank" class="text-cyan-400 hover:text-cyan-300 font-semibold transition duration-300 flex items-center font-futuristic">
+                                Live Demo <i class="fas fa-external-link-alt ml-2"></i>
+                            </a>
+                            <a href="#" target="_blank" class="text-slate-400 hover:text-white transition duration-300 flex items-center">
+                                <i class="fab fa-github text-2xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="py-20 bg-slate-950 scroll-reveal section-bg-pattern relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-cyan-400 font-futuristic neon-glow-text">Experience & Education</h2>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- Experience Item 1 -->
+                <div class="relative mb-8 pl-8">
+                    <div class="timeline-arrow-container">
+                        <i class="fas fa-arrow-up arrow-trail arrow-1"></i>
+                        <i class="fas fa-arrow-up arrow-trail arrow-2"></i>
+                        <i class="fas fa-arrow-up arrow-trail arrow-3"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-2 font-futuristic neon-glow-text">Fullstack Developer - Tech Solutions Inc.</h3>
+                    <p class="text-slate-400 mb-2 font-futuristic">July 2026 - Present</p>
+                    <ul class="list-disc list-inside text-slate-300 leading-relaxed font-futuristic">
+                        <li>Developed and maintained scalable web applications using React, Node.js, and SQL.</li>
+                        <li>Implemented RESTful APIs and integrated third-party services.</li>
+                        <li>Collaborated with cross-functional teams to define, design, and ship new features.</li>
+                        <li>Optimized web performance and high code quality through testing and code reviews.</li>
+                    </ul>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="relative mb-8 pl-8">
+                    <div class="timeline-arrow-container">
+                        <i class="fas fa-arrow-up arrow-trail arrow-1"></i>
+                        <i class="fas fa-arrow-up arrow-trail arrow-2"></i>
+                        <i class="fas fa-arrow-up arrow-trail arrow-3"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-2 font-futuristic neon-glow-text">Junior Web Developer - Innovate Web</h3>
+                    <p class="text-slate-400 mb-2 font-futuristic">January 2023 - July 2026</p>
+                    <ul class="list-disc list-inside text-slate-300 leading-relaxed font-futuristic">
+                        <li>Assisted in front-end development using HTML, CSS, and JavaScript.</li>
+                        <li>Built responsive user interfaces and integrated with backend APIs.</li>
+                        <li>Learned best practices in web development and agile methodologies.</li>
+                    </ul>
+                </div>
+
+                <!-- University Education Item -->
+                <div class="relative mb-8 pl-8">
+                    <div class="timeline-arrow-container">
+                        <i class="fas fa-arrow-up arrow-trail arrow-1"></i>
+                        <i class="fas fa-arrow-up arrow-trail arrow-2"></i>
+                        <i class="fas fa-arrow-up arrow-trail arrow-3"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-2 font-futuristic neon-glow-text">B.tech in Computer Science and Engineering - Government College of Engineering and Leather Technology</h3>
+                    <p class="text-slate-400 mb-2 font-futuristic">January 2023 - July 2026</p>
+                    <ul class="list-disc list-inside text-slate-300 leading-relaxed font-futuristic">
+                        <li>WBJEE - Rank (4254)</li>
+                        <li>Specialized in Software Engineering and Web Technologies.</li>
+                        <li>Participated in various hackathons and coding competitions.</li>
+                        <li>Completed coursework in Data Structures, Algorithms, and Database Management Systems.</li>
+                        <li>Completed capstone project: "Hospital-management-system (Health-Connect)"</li>
+                    </ul>
+                </div>
+
+                <!-- New School Section -->
+                <div class="relative mb-8 pl-8">
+                    <div class="timeline-arrow-container">
+                        <i class="fas fa-arrow-up arrow-trail arrow-1"></i>
+                        <i class="fas fa-arrow-up arrow-trail arrow-2"></i>
+                        <i class="fas fa-arrow-up arrow-trail arrow-3"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-2 font-futuristic neon-glow-text">Patha Bhavan Dankuni - Hooghly, West Bengal 712310</h3>
+                    <p class="text-slate-400 mb-2 font-futuristic"> January 2012 - December 2022</p>
+                    <ul class="list-disc list-inside text-slate-300 leading-relaxed font-futuristic">
+                        <li>Complete secondary education (10th) at 2020.</li>
+                        <li>Complete higher secondary education (12th) (science) at 2022.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-900 scroll-reveal section-bg-pattern relative">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-12 text-cyan-400 font-futuristic neon-glow-text">Get In Touch</h2>
+            <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto font-futuristic">
+                Have a project in mind or just want to say hello? Feel free to reach out! I'm always open to new opportunities and collaborations.
+            </p>
+
+            <form class="max-w-xl mx-auto bg-slate-950 p-8 rounded-lg shadow-xl border border-cyan-800">
+                <div class="mb-6">
+                    <input type="text" id="name" name="name" placeholder="Your Name" class="w-full p-4 rounded-md bg-slate-800 border border-cyan-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition duration-300" required>
+                </div>
+                <div class="mb-6">
+                    <input type="email" id="email" name="email" placeholder="Your Email" class="w-full p-4 rounded-md bg-slate-800 border border-cyan-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition duration-300" required>
+                </div>
+                <div class="mb-6">
+                    <textarea id="message" name="message" rows="6" placeholder="Your Message" class="w-full p-4 rounded-md bg-slate-800 border border-cyan-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition duration-300" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary text-slate-950 font-bold py-3 px-8 rounded-full shadow-lg">
+                    Send Message <i class="fas fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+
+            <div class="mt-12">
+                <h3 class="text-2xl font-semibold mb-6 text-white font-futuristic neon-glow-text">Find me on:</h3>
+                <div class="flex justify-center space-x-6">
+                    <a href="https://www.facebook.com/shaswati.das.9655/" target="_blank" class="text-slate-400 hover:text-cyan-400 transition duration-300 transform hover:scale-125 social-icon-hover">
+                        <i class="fab fa-facebook text-4xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/rohit-das-81b424256/" target="_blank" class="text-slate-400 hover:text-cyan-400 transition duration-300 transform hover:scale-125 social-icon-hover">
+                        <i class="fab fa-linkedin text-4xl"></i>
+                    </a>
+                    <a href="https://github.com/RohitDas78" target="_blank" class="text-slate-400 hover:text-cyan-400 transition duration-300 transform hover:scale-125 social-icon-hover">
+                        <i class="fab fa-github text-4xl"></i>
+                    </a>
+                    <a href="https://x.com/Rohit_Das_650" target="_blank" class="text-slate-400 hover:text-cyan-400 transition duration-300 transform hover:scale-125 social-icon-hover">
+                        <i class="fab fa-twitter text-4xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/mr._f_a_l_c_o_n_650/" target="_blank" class="text-slate-400 hover:text-cyan-400 transition duration-300 transform hover:scale-125 social-icon-hover">
+                        <i class="fab fa-instagram text-4xl"></i>
+                    </a>
+                    <a href="mailto:catch2rohitdas@gmail.com" class="text-slate-400 hover:text-cyan-400 transition duration-300 transform hover:scale-125 social-icon-hover">
+                        <i class="fas fa-envelope text-4xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-8 text-center text-slate-500 text-sm border-t border-cyan-900">
+        <p>&copy; <span id="current-year"></span> Rohit Das. All rights reserved.</p>
+        <p>Designed and Developed by "ROHIT"</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 btn-primary text-slate-950 p-4 rounded-full shadow-lg opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script type="module">
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile menu functionality
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileNavLinks = document.getElementById('mobile-nav-links');
+            const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+            function toggleMobileMenu() {
+                mobileNavLinks.classList.toggle('is-open');
+                mobileMenuOverlay.classList.toggle('is-open');
+                document.body.classList.toggle('overflow-hidden'); // Prevent scrolling when menu is open
+            }
+
+            mobileMenuButton.addEventListener('click', toggleMobileMenu);
+            closeMobileMenuButton.addEventListener('click', toggleMobileMenu);
+            mobileMenuOverlay.addEventListener('click', toggleMobileMenu); // Close when clicking outside menu
+
+            // Smooth scrolling for navigation links (both desktop and mobile)
+            document.querySelectorAll('nav a, #mobile-nav-links a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        // Close mobile menu after clicking a link
+                        if (mobileNavLinks.classList.contains('is-open')) {
+                            toggleMobileMenu();
+                        }
+                    }
+                });
+            });
+
+            // Typing effect for hero section
+            const typingTextElement = document.querySelector('.typing-text');
+            // Updated data-words for more coding/scrolling related phrases
+            const words = JSON.parse(typingTextElement.dataset.words);
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentWord = words[wordIndex];
+                if (isDeleting) {
+                    typingTextElement.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingTextElement.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    setTimeout(() => isDeleting = true, 1500); // Pause at end of word
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                }
+
+                const typeSpeed = isDeleting ? 70 : 150;
+                setTimeout(type, typeSpeed);
+            }
+            type(); // Start the typing animation
+
+            // Intersection Observer for scroll-reveal animations
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.1 // 10% of element visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, observerOptions);
+
+            scrollRevealElements.forEach(el => observer.observe(el));
+
+            // Back to Top button functionality
+            const backToTopButton = document.getElementById('back-to-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) { // Show button after scrolling 300px
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Starfield Animation
+            const canvas = document.getElementById('star-canvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            const numStars = 250; // Increased number of stars for denser field
+
+            // Function to resize canvas
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            // Star constructor
+            function Star() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.radius = Math.random() * 1.5 + 0.5; // Star size
+                this.alpha = Math.random(); // Initial opacity
+                this.velocity = Math.random() * 0.005 + 0.001; // Speed of twinkle/fade
+                this.direction = Math.random() > 0.5 ? 1 : -1; // Twinkle direction
+                this.dx = (Math.random() - 0.5) * 0.08; // Very slow horizontal drift
+            }
+
+            // Draw star
+            Star.prototype.draw = function() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                ctx.fill();
+            };
+
+            // Update star (for twinkling effect and movement)
+            Star.prototype.update = function() {
+                this.alpha += this.velocity * this.direction;
+                if (this.alpha <= 0.1 || this.alpha >= 1) {
+                    this.direction *= -1; // Reverse direction to twinkle
+                }
+
+                // Update x position for subtle drift
+                this.x += this.dx;
+
+                // Wrap around horizontally if star goes off-screen
+                if (this.x < 0) {
+                    this.x = canvas.width;
+                } else if (this.x > canvas.width) {
+                    this.x = 0;
+                }
+            };
+
+            // Initialize stars
+            function initStars() {
+                stars = [];
+                for (let i = 0; i < numStars; i++) {
+                    stars.push(new Star());
+                }
+            }
+
+            // Animation loop
+            function animateStars() {
+                requestAnimationFrame(animateStars);
+                ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear canvas
+
+                stars.forEach(star => {
+                    star.draw();
+                    star.update();
+                });
+            }
+
+            // Event listeners for resizing
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initStars(); // Re-initialize stars on resize to distribute them correctly
+            });
+
+            // Initial setup
+            resizeCanvas();
+            initStars();
+            animateStars(); // Start the star animation
+        });
+    </script>
+</body>
+</html>
